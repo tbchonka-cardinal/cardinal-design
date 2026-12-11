@@ -736,6 +736,125 @@ textarea.cds-card-field-input { min-height: 72px; padding: 5px 8px; resize: vert
   font-variant-numeric: tabular-nums;
 }
 
+/* Grid (v7.7.0): the dense variant for a long list you scan and walk, such
+   as a map app's bottom table (DrillingInfo and Excel density). One line a
+   row at 24px, the label size, cut with an ellipsis, never wrapped. A grid
+   may render only the rows in view, so its zebra comes from .cds-row-alt on
+   every other row rather than from :nth-child. A row that opens something
+   fills on hover; the open row is aria-selected, a brass tint with a brass
+   edge. Columns size by a <colgroup> and table-layout: fixed, so sorting,
+   filtering or scrolling never shifts them. */
+.cds-table-grid {
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  font-size: var(--type-label);
+  line-height: var(--type-label-lh);
+}
+.cds-table-grid thead th {
+  height: 28px;
+  box-sizing: border-box;
+  padding: 0;
+  font-size: var(--type-meta);
+  line-height: var(--type-meta-lh);
+  color: var(--text-soft);
+  border-bottom-color: var(--rule-strong);
+}
+.cds-table-grid tbody td {
+  height: 24px;
+  box-sizing: border-box;
+  padding: 0 var(--s-100);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cds-table-grid tbody tr:nth-child(even) td { background: transparent; }
+.cds-table-grid tbody tr.cds-row-alt td { background: var(--paper-zebra); }
+.cds-table-grid tbody tr:hover td { background: var(--gold-wash); }
+.cds-table-grid tbody tr[aria-selected="true"] td { background: var(--brass-tint); }
+.cds-table-grid tbody tr[aria-selected="true"] td:first-child { box-shadow: inset 2px 0 0 var(--brass-500); }
+/* A spacer row stands in for the rows a windowed grid leaves out. */
+.cds-table-grid tbody tr.cds-grid-spacer td { height: auto; padding: 0; border: 0; background: none; }
+
+/* A head is one button that sorts. Its icon slot (.cds-th-icons) holds the
+   sort arrow and, on a column that filters, a funnel (.cds-th-filter) that
+   shows on hover or focus, or stays lit while the column is filtered. The
+   slot keeps its width either way, so a head never widens. A number head
+   (.cds-num) puts the slot on its left, so the label stays flush over its
+   numbers. */
+.cds-th-sort {
+  display: flex;
+  align-items: center;
+  gap: var(--s-50);
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 0 var(--s-100);
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.cds-th-sort:hover { color: var(--text); }
+.cds-th-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.cds-th-icons { display: inline-flex; align-items: center; gap: 2px; flex: none; width: 26px; color: var(--text-mute); }
+th.cds-num .cds-th-sort { flex-direction: row-reverse; }
+th.cds-num .cds-th-icons { justify-content: flex-end; }
+.cds-th-icons svg { width: 12px; height: 12px; fill: currentColor; }
+.cds-th-filter { display: inline-flex; opacity: 0; cursor: pointer; }
+th:hover .cds-th-filter, th:focus-within .cds-th-filter { opacity: 1; }
+.cds-th-filter:hover { color: var(--text); }
+.cds-th-filter.is-on { opacity: 1; color: var(--brass-500); }
+
+/* Cell parts. A value the data lacks reads muted (.cds-cell-mute). A cell
+   that holds several values shows the first at the left and the count of the
+   rest at the right (.cds-cell-more), never a comma run; the full list goes
+   in its title, one a line. An editable choice (.cds-cell-select wrapping a
+   native select) reads as plain text, its caret showing on row hover or
+   focus. */
+.cds-cell-mute { color: var(--text-mute); }
+.cds-cell-split { display: flex; align-items: center; gap: var(--s-100); min-width: 0; }
+.cds-cell-split > :first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.cds-cell-more { flex: none; margin-left: auto; color: var(--text-mute); font-variant-numeric: tabular-nums; }
+.cds-cell-select { position: relative; display: flex; align-items: center; min-width: 0; }
+.cds-cell-select select {
+  appearance: none;
+  width: 100%;
+  min-width: 0;
+  height: 20px;
+  padding: 0 var(--s-200) 0 0;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.cds-cell-select select:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; border-radius: var(--r-sm); }
+.cds-cell-select select:disabled { color: var(--text-mute); cursor: default; }
+.cds-cell-select::after {
+  content: '';
+  position: absolute;
+  right: 3px;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -4px;
+  border-right: 1.5px solid var(--text-mute);
+  border-bottom: 1.5px solid var(--text-mute);
+  transform: rotate(45deg);
+  opacity: 0;
+  pointer-events: none;
+}
+tr:hover .cds-cell-select::after,
+.cds-cell-select:focus-within::after { opacity: 1; }
+.cds-cell-select:has(select:disabled)::after { opacity: 0; }
+/* A choice that is a state wears .cds-status too: its dot sits before the word. */
+.cds-cell-select.cds-status { display: flex; }
+
 /* ===== Fields ===== */
 /* from .bb-lb-form-col inputs + .bb-lb-label (gold eyebrow label over a paper-2 input) */
 .cds-field { margin-bottom: var(--s-200); }

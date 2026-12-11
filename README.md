@@ -39,6 +39,10 @@ candidate and LandTrac leases, RRC leases, unitization, permits, wells,
 wellbores, clusters), each drawn as its map symbol so a layer list doubles as
 the legend. Solid fill in `currentColor`, viewBox 24, used at 12/16/20px;
 inline them so they take the text color.
+v7.7.0 adds the grid table (`.cds-table-grid`), the dense `.cds-table` for a
+long list you scan and walk, such as a map app's bottom table: 24px single-line
+rows, a head that sorts with a funnel that shows on hover, zebra by class so a
+windowed grid can skip rows, and cell parts so a cell never holds a comma run.
 
 Live showcase: open `index.html` in this repo, or view it hosted once GitHub Pages
 is turned on. It renders every token and every `cds-` component with copy-paste
@@ -49,14 +53,14 @@ snippets.
 Link the whole system (font + tokens + components):
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tbchonka-cardinal/cardinal-design@v7.6.0/cardinal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tbchonka-cardinal/cardinal-design@v7.7.0/cardinal.css">
 ```
 
 Token-only alternative, for an app that wants the color/spacing/type variables but
 keeps its own component CSS:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tbchonka-cardinal/cardinal-design@v7.6.0/tokens.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tbchonka-cardinal/cardinal-design@v7.7.0/tokens.css">
 ```
 
 Or vendor `tokens.css` into the consuming app's own repo (copy the file in,
@@ -65,7 +69,7 @@ in local dev, and pull a fresh copy by hand when you want to bump.
 
 ## Versioning policy
 
-- Pin every consumer to a git tag (`@v7.6.0`), never `@main`. jsDelivr caches tags
+- Pin every consumer to a git tag (`@v7.7.0`), never `@main`. jsDelivr caches tags
   aggressively; `@main` will not reliably pick up changes and gives you no way to
   roll back.
 - Workflow to change anything: edit the CSS in this repo, tag a new version
@@ -171,6 +175,11 @@ block and re-copies it whole on the next tag bump.
 | `.cds-panel` | Floating white surface with a hairline ring, for sidebars/filters |
 | `.cds-table` | Data table: sticky ink-on-paper-2 headers, zebra rows, hairline dividers |
 | `.cds-num` | Right-aligned, tabular-numeral table cell for numeric columns |
+| `.cds-table-grid` | v7.7.0 dense grid on `.cds-table`: 24px single-line rows, fixed layout (size columns with a `<colgroup>`), `.cds-row-alt` zebra, `aria-selected` row, `.cds-grid-spacer` rows for windowing |
+| `.cds-th-sort` | Grid head button that sorts: `.cds-th-label`, then `.cds-th-icons` (sort arrow, `.cds-th-filter` funnel shown on hover or `.is-on`); left of the label on a `.cds-num` head |
+| `.cds-cell-mute` | A grid value the data lacks (`--`, No data), muted |
+| `.cds-cell-split` / `.cds-cell-more` | A cell with several values: the first at the left, `+N` muted at the right; list them all in the title, one a line |
+| `.cds-cell-select` | Wraps a native select in a grid cell so it reads as text; its caret shows on row hover or focus. Add `.cds-status` with `--status` for a dot |
 | `.cds-field` | Wrapper around a labeled form control, sets bottom margin |
 | `.cds-label` | Standalone brass (`--gold-deep`) uppercase field label (used outside `.cds-field`) |
 | `.cds-input` | Text input styled to the white surface field treatment with a brass focus ring |
