@@ -394,6 +394,27 @@
     &lt;tr&gt;&lt;td&gt;Buckeye 4H&lt;/td&gt;&lt;td class="cds-num"&gt;2,140&lt;/td&gt;&lt;/tr&gt;
   &lt;/tbody&gt;
 &lt;/table&gt;</code></pre>
+      <p class="sc-component-class"><code>.cds-table.cds-table-grid</code> · v7.7.0 dense grid: sort heads, funnel on hover, cell parts</p>
+      <table class="cds-table cds-table-grid" style="width:680px">
+        <colgroup><col style="width:150px"><col style="width:150px"><col style="width:80px"><col style="width:180px"><col style="width:120px"></colgroup>
+        <thead><tr>
+          <th aria-sort="ascending"><button type="button" class="cds-th-sort"><span class="cds-th-label">Name</span><span class="cds-th-icons">&#8593;</span></button></th>
+          <th><button type="button" class="cds-th-sort"><span class="cds-th-label">Pipeline</span><span class="cds-th-icons"><span class="cds-th-filter is-on">&#9660;</span></span></button></th>
+          <th class="cds-num"><button type="button" class="cds-th-sort"><span class="cds-th-label">Acres</span><span class="cds-th-icons"><span class="cds-th-filter">&#9660;</span></span></button></th>
+          <th><button type="button" class="cds-th-sort"><span class="cds-th-label">Operator</span><span class="cds-th-icons"></span></button></th>
+          <th class="cds-num"><button type="button" class="cds-th-sort"><span class="cds-th-label">Gross 12M</span><span class="cds-th-icons"></span></button></th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Bryant A 24</td><td><span class="cds-cell-select cds-status" style="--status: var(--status-info)"><select aria-label="Pipeline"><option selected>Review</option><option>Calling</option></select></span></td><td class="cds-num">201</td><td title="Occidental Permian&#10;XTO Energy"><span class="cds-cell-split"><span>Occidental Permian</span><span class="cds-cell-more">+1</span></span></td><td class="cds-num">$814,967</td></tr>
+          <tr class="cds-row-alt" aria-selected="true"><td>Bryant A 64</td><td><span class="cds-cell-select cds-status" style="--status: var(--status-success)"><select aria-label="Pipeline"><option selected>Negotiations</option><option>Calling</option></select></span></td><td class="cds-num">565</td><td>Diamondback E&amp;P</td><td class="cds-num cds-cell-mute">--</td></tr>
+          <tr><td>Bryant A 104</td><td><span class="cds-cell-select"><select aria-label="Pipeline"><option selected></option><option>Calling</option></select></span></td><td class="cds-num">489</td><td title="Pioneer Natural Resources&#10;Permian Resources&#10;Endeavor Energy"><span class="cds-cell-split"><span>Pioneer Natural Resources</span><span class="cds-cell-more">+2</span></span></td><td class="cds-num">$274,349</td></tr>
+        </tbody>
+      </table>
+      <pre class="sc-snippet"><code>&lt;table class="cds-table cds-table-grid"&gt;&lt;colgroup&gt;…&lt;/colgroup&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th class="cds-num"&gt;&lt;button class="cds-th-sort"&gt;&lt;span class="cds-th-label"&gt;Acres&lt;/span&gt;&lt;span class="cds-th-icons"&gt;&lt;span class="cds-th-filter"&gt;…&lt;/span&gt;&lt;/span&gt;&lt;/button&gt;&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;&lt;tr class="cds-row-alt"&gt;&lt;td title="A&amp;#10;B"&gt;&lt;span class="cds-cell-split"&gt;&lt;span&gt;A&lt;/span&gt;&lt;span class="cds-cell-more"&gt;+1&lt;/span&gt;&lt;/span&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+
     </div>
 
     <!-- Fields -->
