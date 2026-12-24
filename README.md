@@ -43,6 +43,9 @@ v7.7.0 adds the grid table (`.cds-table-grid`), the dense `.cds-table` for a
 long list you scan and walk, such as a map app's bottom table: 24px single-line
 rows, a head that sorts with a funnel that shows on hover, zebra by class so a
 windowed grid can skip rows, and cell parts so a cell never holds a comma run.
+v7.8.0 makes muted and brass text readable on every surface, selected rows
+included, and gives fields their own outline (`--ring-field`, `--border-field`)
+at 3:1.
 
 Live showcase: open `index.html` in this repo, or view it hosted once GitHub Pages
 is turned on. It renders every token and every `cds-` component with copy-paste
@@ -53,14 +56,14 @@ snippets.
 Link the whole system (font + tokens + components):
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tbchonka-cardinal/cardinal-design@v7.7.0/cardinal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tbchonka-cardinal/cardinal-design@v7.8.0/cardinal.css">
 ```
 
 Token-only alternative, for an app that wants the color/spacing/type variables but
 keeps its own component CSS:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tbchonka-cardinal/cardinal-design@v7.7.0/tokens.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/tbchonka-cardinal/cardinal-design@v7.8.0/tokens.css">
 ```
 
 Or vendor `tokens.css` into the consuming app's own repo (copy the file in,
@@ -69,7 +72,7 @@ in local dev, and pull a fresh copy by hand when you want to bump.
 
 ## Versioning policy
 
-- Pin every consumer to a git tag (`@v7.7.0`), never `@main`. jsDelivr caches tags
+- Pin every consumer to a git tag (`@v7.8.0`), never `@main`. jsDelivr caches tags
   aggressively; `@main` will not reliably pick up changes and gives you no way to
   roll back.
 - Workflow to change anything: edit the CSS in this repo, tag a new version
@@ -96,6 +99,7 @@ Brass stays the only actionable color and lapis stays the chrome. Where either i
 text, the scope lifts it to the light end of its ramp (`--gold-deep` becomes
 `#D9BC7E`, link hover becomes `#A8C4EA`); where either is a fill or a band, the
 value stands. Both layers are gated by `docs/superpowers/tools/contrast.py`.
+[SURFACES.md](SURFACES.md) says which fill, edge, text and hover go together.
 
 Two rules for consumers. Route color through a role or a v3 alias, never a
 neutral primitive, or the scope cannot reach it. And give the scoped element a

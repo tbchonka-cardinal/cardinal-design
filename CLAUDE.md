@@ -15,8 +15,10 @@ consumption patterns.
   TopLeaseMap vendors it and must re-copy the whole file on a tag bump.
 - `components.css` contains the shared `cds-*` grammar. TopLeaseMap vendors
   its Card section as `src/cardinal-cards.css` when its repo guidance requires it.
-- Run `python docs/superpowers/tools/contrast.py` for palette changes; both the
-  light layer and `.cds-dark` must exit 0.
+- [SURFACES.md](SURFACES.md) says which fill, edge, text and hover go together.
+  Read it before styling anything, and update it with the tokens it names.
+- Run `python docs/superpowers/tools/contrast.py` for palette changes; it must
+  exit 0. It tests text, outlines and marks on every surface in both modes.
 
 The dark-scope rationale is in
 `docs/superpowers/specs/2026-08-25-dark-scope-v6-design.md`. Current package
