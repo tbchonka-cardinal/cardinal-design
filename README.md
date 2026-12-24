@@ -96,6 +96,7 @@ Brass stays the only actionable color and lapis stays the chrome. Where either i
 text, the scope lifts it to the light end of its ramp (`--gold-deep` becomes
 `#D9BC7E`, link hover becomes `#A8C4EA`); where either is a fill or a band, the
 value stands. Both layers are gated by `docs/superpowers/tools/contrast.py`.
+[SURFACES.md](SURFACES.md) says which fill, edge, text and hover go together.
 
 Two rules for consumers. Route color through a role or a v3 alias, never a
 neutral primitive, or the scope cannot reach it. And give the scoped element a
