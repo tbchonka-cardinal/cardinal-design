@@ -5,8 +5,7 @@
 Values come from tokens.css, so a palette edit is checked without touching
 this file, and another palette with the same roles can be checked by path.
 
-A pairing below its floor fails unless KNOWN_GAPS lists it. A listed gap that
-gets worse, or that now passes, also fails, so the list only shrinks.
+A palette change ships only if this exits 0.
 """
 import re
 import sys
@@ -23,23 +22,6 @@ ROW_FILLS = ["--bg", "--bg-surface", "--paper-zebra"]
 WASHES = ["--gold-wash", "--gold-tint"]
 INKS = ["--text", "--text-soft", "--text-mute", "--accent-text", "--link-hover"]
 FEEDBACK = ["success", "danger", "warning", "info"]
-
-# (scope, foreground, ground): ratio today. Each awaits a color decision.
-KNOWN_GAPS = {
-    ("light", "--text-mute", "--paper-3"): 4.25,
-    ("light", "--text-mute", "--bg + --gold-tint"): 4.30,
-    ("light", "--text-mute", "--paper-zebra + --gold-tint"): 4.34,
-    ("light", "--accent-text", "--paper-3"): 4.17,
-    ("light", "--accent-text", "--bg + --gold-tint"): 4.22,
-    ("light", "--accent-text", "--bg-surface + --gold-tint"): 4.48,
-    ("light", "--accent-text", "--paper-zebra + --gold-tint"): 4.26,
-    ("light", "--border-strong", "--bg"): 1.66,
-    ("light", "--border-strong", "--bg-surface"): 1.77,
-    ("dark", "--text-mute", "--bg-surface + --gold-tint"): 4.03,
-    ("dark", "--text-mute", "--paper-zebra + --gold-tint"): 3.65,
-    ("dark", "--border-strong", "--bg"): 2.30,
-    ("dark", "--border-strong", "--bg-surface"): 2.06,
-}
 
 
 def declarations(css, selector):
@@ -59,6 +41,8 @@ def load(path):
 
 def color(tokens, name, under=None):
     """Resolve a token to rgb, laying an rgba() value over `under`."""
+    if name not in tokens:
+        raise SystemExit(f"{name} is missing")
     value = tokens[name].strip()
     while (ref := re.fullmatch(r"var\((--[\w-]+)\)", value)):
         value = tokens[ref[1]].strip()
@@ -105,7 +89,7 @@ def pairings(t):
         yield "--focus", ground, ratio(color(t, "--focus"), color(t, ground)), NONTEXT
     # The outline is all that shows where an empty field is.
     for ground in ("--bg", "--bg-surface"):
-        yield "--border-strong", ground, ratio(color(t, "--border-strong"), color(t, ground)), NONTEXT
+        yield "--border-field", ground, ratio(color(t, "--border-field"), color(t, ground)), NONTEXT
     for dot in FEEDBACK:
         yield f"--status-{dot}", "--bg-surface", ratio(color(t, f"--status-{dot}"), fills["--bg-surface"]), NONTEXT
     for mark in ("--ink-blue", "--moss", "--data-amber", "--data-crimson"):
@@ -113,26 +97,14 @@ def pairings(t):
 
 
 def main(path):
-    # Known gaps describe this package's palette, not one passed in by path.
-    known = KNOWN_GAPS if Path(path).resolve() == TOKENS else {}
-    failed = checked = gaps = 0
+    failed = checked = 0
     for scope, tokens in load(path).items():
         for fg, bg, r, floor in pairings(tokens):
             checked += 1
-            gap = known.get((scope, fg, bg))
-            name = f"{scope}: {fg} on {bg}: {r:.2f} (floor {floor})"
-            if r >= floor and gap is None:
-                continue
-            if r >= floor:
-                print(f"FIXED  {name}. Remove it from KNOWN_GAPS.")
+            if r < floor:
                 failed += 1
-            elif gap is not None and r >= gap - 0.01:
-                print(f"GAP    {name}")
-                gaps += 1
-            else:
-                print(f"FAIL   {name}")
-                failed += 1
-    print(f"{checked} pairings checked, {gaps} known gaps, {failed} to fix")
+                print(f"FAIL  {scope}: {fg} on {bg}: {r:.2f} (floor {floor})")
+    print(f"{checked} pairings checked, {failed} failed")
     return 1 if failed else 0
 
 

@@ -1,6 +1,6 @@
 /* ============================================================
    Cardinal Design System — tokens.css
-   Version: v7.7.0 ("Grid table")
+   Version: v7.8.0 ("Readable everywhere")
    Spec:    docs/superpowers/specs/2026-07-27-stripe-craft-v4-design.md
             docs/superpowers/specs/2026-08-25-dark-scope-v6-design.md
    Philosophy: heritage parchment identity, Stripe mechanics. Warm
@@ -54,7 +54,8 @@
   --n-150: #E6E1D8;
   --n-200: #D8D2C5;  /* the ring step: definite against every surface, still 1px */
   --n-300: #C8C2B5;
-  --n-600: #706B62;  /* darkened from #78736A: 4.5:1 captions on canvas */
+  --n-400: #9A8E76;  /* the field outline: 3:1 on white and canvas */
+  --n-600: #6C675F;  /* captions: 4.5:1 on every light fill, a selected row included */
   --n-800: #524E48;
   --n-900: #161514;
 
@@ -69,7 +70,8 @@
      identity is parchment, not cool gray. */
   --dk-0:   #F5F1EA;  /* primary text on dark: warm paper white */
   --dk-100: #D6CFC4;  /* secondary text */
-  --dk-300: #AEA69A;  /* muted text and captions: 4.5:1 on every dark ground */
+  --dk-300: #BFB9AF;  /* muted text and captions: 4.5:1 on every dark ground, a selected row included */
+  --dk-400: #756A5D;  /* the field outline: 3:1 on ground and panel */
   --dk-450: #5A5147;  /* the strong ring step */
   --dk-500: #4A4239;  /* the ring step: definite against every dark surface, still 1px */
   --dk-600: #413A33;  /* deep tint fill, table divider */
@@ -79,11 +81,11 @@
   --dk-900: #1A1714;  /* page ground */
 
   /* Brass ramp (the accent). Brass TEXT on light surfaces uses 700.
-     700 darkened from #8A6D33 so it holds 4.5:1 on tinted surfaces (n-75, gold-subtle). */
+     700 holds 4.5:1 on every light fill, a selected row included. */
   --brass-300: #D9BC7E;
   --brass-400: #C9A45C;
   --brass-500: #B8934A;
-  --brass-700: #846931;
+  --brass-700: #7E642F;
   --brass-900: #33291B;  /* the dark end: brass-tinted fill under .cds-dark */
   --brass-wash:   rgba(184, 147, 74, 0.08);
   --brass-tint:   rgba(184, 147, 74, 0.16);
@@ -179,6 +181,7 @@
      (1px) at three strengths — the border is DEFINITE, never heavy. */
   --ring:        0 0 0 1px var(--n-200);
   --ring-strong: 0 0 0 1px var(--n-300);
+  --ring-field:  0 0 0 1px var(--n-400);  /* a field at rest */
   /* The signature edge: brass surface inside a darker brass band. */
   --ring-accent: 0 0 0 1px var(--brass-500);
 
@@ -223,6 +226,7 @@
   --link-hover:    var(--imperial);
   --border:        var(--n-200);          /* (changed v4.2.0) n-150 -> n-200 */
   --border-strong: var(--n-300);
+  --border-field:  var(--n-400);
 
   /* ---------- Layer 3: v3 compatibility aliases ----------
      Every v3 token name survives. Rows marked (changed) moved on
@@ -237,7 +241,7 @@
   --rule-strong: var(--n-300);
   --ink:         var(--n-900);
   --ink-soft:    var(--n-800);
-  --ink-mute:    var(--n-600);          /* (changed) #78736A -> #706B62 */
+  --ink-mute:    var(--n-600);          /* (changed) */
   --gold:        var(--brass-500);
   --gold-bright: var(--brass-400);
   --gold-soft:   var(--brass-300);
@@ -352,6 +356,7 @@ a:hover { color: var(--link-hover); text-decoration: underline; }
   --text-mute:     var(--dk-300);
   --border:        var(--dk-500);
   --border-strong: var(--dk-450);
+  --border-field:  var(--dk-400);
 
   /* ---- v3 aliases, same wiring ---- */
   --paper:       var(--dk-900);
@@ -395,6 +400,7 @@ a:hover { color: var(--link-hover); text-decoration: underline; }
   /* ---- rings: same 1px weight, dark steps ---- */
   --ring:        0 0 0 1px var(--dk-500);
   --ring-strong: 0 0 0 1px var(--dk-450);
+  --ring-field:  0 0 0 1px var(--dk-400);
   --ring-accent: 0 0 0 1px var(--brass-500);  /* unchanged */
 
   /* ---- elevation: same geometry, black instead of two warm tints.

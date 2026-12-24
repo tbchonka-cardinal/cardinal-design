@@ -18,11 +18,9 @@ names work in light and `.cds-dark`.
   any fill.
 - **One edge.** A ring is the border. Never add `border` to something that has
   a ring, and never put a ringed box inside another.
-- **Fields** use `--ring-strong` at rest and `--focus` when focused. A fill
+- **Fields** use `--ring-field` at rest and `--focus` when focused. A fill
   alone does not show focus.
-- **`--paper-3` is a state**, for hover and pressed. Text on it is `--text` or
-  `--text-soft`.
-- **On a selected row**, text is `--text` or `--text-soft`.
+- **`--paper-3` is a state**, for hover and pressed.
 - **Text:** `--text` for values, `--text-soft` for supporting words,
   `--text-mute` for captions, `--accent-text` for links and actions.
 - **Feedback** text goes on its own tint, a card or the page:

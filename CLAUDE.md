@@ -19,7 +19,6 @@ consumption patterns.
   Read it before styling anything, and update it with the tokens it names.
 - Run `python docs/superpowers/tools/contrast.py` for palette changes; it must
   exit 0. It tests text, outlines and marks on every surface in both modes.
-  Fix a new failure; never add it to `KNOWN_GAPS`.
 
 The dark-scope rationale is in
 `docs/superpowers/specs/2026-08-25-dark-scope-v6-design.md`. Current package
