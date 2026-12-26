@@ -17,8 +17,9 @@ consumption patterns.
   its Card section as `src/cardinal-cards.css` when its repo guidance requires it.
 - [SURFACES.md](SURFACES.md) says which fill, edge, text and hover go together.
   Read it before styling anything, and update it with the tokens it names.
-- Test any visible change against the `design-review` skill in the CardinalCore
-  repository, and give the result in the pull request. It wins over the rules here.
+- The `design-review` skill in the CardinalCore repository is the design
+  standard and wins over the rules here. Look at any visible change rendered;
+  go through its full list only for a new screen or major redesign.
 - Run `python docs/superpowers/tools/contrast.py` for palette changes; it must
   exit 0. It tests text, outlines and marks on every surface in both modes.
 
