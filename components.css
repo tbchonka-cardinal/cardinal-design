@@ -772,7 +772,6 @@ textarea.cds-card-field-input { min-height: 72px; padding: 5px 8px; resize: vert
 .cds-table-grid tbody tr.cds-row-alt td { background: var(--paper-zebra); }
 .cds-table-grid tbody tr:hover td { background: var(--gold-wash); }
 .cds-table-grid tbody tr[aria-selected="true"] td { background: var(--brass-tint); }
-.cds-table-grid tbody tr[aria-selected="true"] td:first-child { box-shadow: inset 2px 0 0 var(--brass-500); }
 /* A spacer row stands in for the rows a windowed grid leaves out. */
 .cds-table-grid tbody tr.cds-grid-spacer td { height: auto; padding: 0; border: 0; background: none; }
 
