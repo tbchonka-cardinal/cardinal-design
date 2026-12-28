@@ -20,6 +20,8 @@ consumption patterns.
 - The `design-review` skill in the CardinalCore repository is the design
   standard and wins over the rules here. Look at any visible change rendered;
   go through its full list only for a new screen or major redesign.
+- A class that breaks one of that skill's rules is marked **Retired** in the
+  README's class list and leaves the showcase, so nobody copies it.
 - Run `python docs/superpowers/tools/contrast.py` for palette changes; it must
   exit 0. It tests text, outlines and marks on every surface in both modes.
 

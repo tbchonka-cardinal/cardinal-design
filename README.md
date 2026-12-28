@@ -118,6 +118,10 @@ block and re-copies it whole on the next tag bump.
 
 ## Class reference
 
+New work never uses a class marked **Retired**. It breaks the numbered design
+rule shown and stays in the CSS only until no app reads it. The gradients
+`--grad-gold` and `--grad-imperial` are retired too (U7).
+
 | Class | What it is |
 |---|---|
 | `.cds-dark` | Theme scope: rewires every color role beneath it onto the warm dark ramp. Lives in `tokens.css`, so token-only consumers get it |
@@ -146,8 +150,8 @@ block and re-copies it whole on the next tag bump.
 | `.cds-card-tab-bar` | Segmented pill tab bar inside a card |
 | `.cds-card-tab-bar--underline` | Tab bar variant: transparent bar, 3px brass underline on the active tab |
 | `.cds-card-tab` | Individual card tab; current tab marked with `.active` |
-| `.cds-card-panel` | Boxed subsection inside a card body, brass ring and tinted background |
-| `.cds-card-panel-title` | Brass eyebrow title for a `.cds-card-panel` |
+| `.cds-card-panel` | **Retired** (U3): a box inside a card. Use a `.cds-card-section` heading over the content |
+| `.cds-card-panel-title` | **Retired** with `.cds-card-panel` |
 | `.cds-card-notes` | Read-only note surface |
 | `.cds-card-notes-edit` | Editable notes textarea, same surface treatment as `.cds-card-notes` |
 | `.cds-card-notes-status` | Save-status label with a leading dot; `.saving`/`.saved`/`.error` color it |
@@ -185,41 +189,28 @@ block and re-copies it whole on the next tag bump.
 | `.cds-cell-split` / `.cds-cell-more` | A cell with several values: the first at the left, `+N` muted at the right; list them all in the title, one a line |
 | `.cds-cell-select` | Wraps a native select in a grid cell so it reads as text; its caret shows on row hover or focus. Add `.cds-status` with `--status` for a dot |
 | `.cds-field` | Wrapper around a labeled form control, sets bottom margin |
-| `.cds-label` | Standalone brass (`--gold-deep`) uppercase field label (used outside `.cds-field`) |
+| `.cds-label` | Standalone brass (`--accent-text`) field label (used outside `.cds-field`) |
 | `.cds-input` | Text input styled to the white surface field treatment with a brass focus ring |
 | `.cds-select` | Select dropdown styled to match `.cds-input` |
-| `.cds-badge` | Small status label on a feedback tint |
-| `.cds-badge-success` | Badge modifier, emerald, for a good/synced state |
-| `.cds-badge-error` | Badge modifier, brick red, for a failed/error state |
-| `.cds-badge-warning` | Badge modifier, amber, for a caution/pending state |
-| `.cds-badge-info` | Badge modifier, ink-blue, for a neutral informational state |
-| `.cds-badge-muted` | Badge modifier, muted italic, for an empty/inactive state |
+| `.cds-badge` | **Retired** (U5). Use `.cds-status`, and only for an exception |
 | `.cds-chip` | v7.3.0 chip: a choice you toggle or a value you picked; a hairline ring, no fill; `aria-pressed="true"` or `.active` puts it on `--paper-3` in an ink ring, `"mixed"` dashes it |
 | `.cds-chip-label` / `.cds-chip-x` | The chip's ellipsized words, and the button that drops a picked value |
-| `.cds-pill` | Filter chip on a hairline ring; `.active` marks it with a 2px ink ring |
-| `.cds-eyebrow` | Uppercase, letterspaced, brass (`--gold-deep`) section label |
+| `.cds-pill` | **Retired.** Use `.cds-chip` |
+| `.cds-eyebrow` | **Retired** (T8). Use a plain heading, or `.cds-ct-section` in a card |
 | `.cds-tabs` | v7.1.0 tab strip: underline tabs that switch a view or section; draws no rule of its own |
 | `.cds-tabs--fill` | v7.1.0 fill tabs that pick one of a few in place; the open one sits on `--paper-2` |
 | `.cds-tab` | A tab: a muted word, ink at 600 when open (`aria-selected="true"` or `.active`) |
 | `.cds-tab-count` | A count after a tab's word, muted, tabular |
-| `.active` | Shared state modifier: 2px ink ring on `.cds-pill`, open state on `.cds-tab` |
+| `.active` | Shared state modifier: open state on `.cds-tab` |
 | `.cds-status` | v7.2.0 status: a 6px dot in `--status` and a word, no box; `-success`, `-info`, `-warning`, `-danger` set the dot, and danger colors the word too |
-| `.cds-stat` | Label-over-value stat pair container |
-| `.cds-stat-label` | Brass (`--gold-deep`) uppercase label for a stat |
-| `.cds-stat-value` | Tabular-numeral value for a stat |
+| `.cds-stat` | **Retired** (U2), with `.cds-stat-label` and `.cds-stat-value`. Use a fact row, `.cds-fact-row` |
 | `.cds-switch` | Toggle switch wrapper (label element around a checkbox) |
 | `.cds-switch-slider` | The switch's visible track and knob, siblings the checkbox input |
 
 ## TopLeaseMap
 
-TopLeaseMap is the reference implementation. It vendors the token layer only
-(`tokens.css`, copied in as `src/cardinal-tokens.css` at a pinned version) and
-keeps its own `bb-*` / `sb-*` / `ppq-*` component classes as-is. It does not
-consume `components.css` or the `cds-` classes. See `src/CLAUDE.md` in the
-TopLeaseMap repo for the refresh procedure.
-
-For the v6 bump it needs the whole of `tokens.css` re-copied, not a patch: the file
-gained the `--dk-*` ramp and `--brass-900` / `--lapis-200` in the primitive layer, a
-`--link-hover` role, and the `.cds-dark` block at the bottom. Then put `cds-dark` on
-the element that should go dark. Terminus starts with `#lease-card`, which already
-paints its own background, so the scope only has to supply the roles.
+TopLeaseMap vendors `tokens.css` as `src/cardinal-tokens.css`, the Card section of
+`components.css` as `src/cardinal-cards.css`, and its shared controls as
+`src/cardinal-controls.css`. Minerva, Janus and the Excel helper also link the
+pinned tag. On a tag bump, re-copy each file whole and never patch one. The
+refresh steps are in `src/CLAUDE.md` in the TopLeaseMap folder.
