@@ -10,7 +10,6 @@
   .sc-wrap { max-width: 1080px; margin: 0 auto; padding: 0 var(--s-6) var(--s-7); }
   .sc-masthead {
     background-color: var(--imperial);
-    background-image: var(--grad-imperial);
     color: var(--paper);
     padding: var(--s-6) var(--s-6) var(--s-5);
     border-bottom: 1px solid var(--gold);
@@ -200,7 +199,6 @@
 
 <header class="sc-masthead">
   <div class="sc-masthead-inner">
-    <span class="cds-eyebrow" style="color: var(--gold-soft);">Cardinality Design Reference</span>
     <h1>Cardinal Design System <span class="sc-version">v6.0.0</span></h1>
     <p class="sc-philosophy">A layered heritage-parchment visual language with Stripe-grade mechanics: warm off-white canvas, crisp white surfaces held by hairline rings and two-tint shadows, lapis chrome, and a single brass accent that always means "actionable." Type is Garamond for display over the system UI sans (tabular figures for data), with Source Code Pro reserved for code. Five type sizes, a 4px spacing grid, 6px controls inside 12px containers, and 150ms motion on background and shadow only. v6 adds the dark scope: one class, <code>.cds-dark</code>, that swings the neutral ramp to a warm near-black and lifts brass and lapis to their light tiers.</p>
   </div>
@@ -365,11 +363,11 @@
     <div class="sc-component-block">
       <p class="sc-component-class"><code>.cds-panel</code></p>
       <div class="cds-panel sc-panel-demo">
-        <span class="cds-eyebrow">Filters</span>
+        <strong>Filters</strong>
         <p style="margin: 8px 0 0; font-size: var(--fs-body);">Raised paper surface with a hairline rule border.</p>
       </div>
       <pre class="sc-snippet"><code>&lt;div class="cds-panel"&gt;
-  &lt;span class="cds-eyebrow"&gt;Filters&lt;/span&gt;
+  &lt;strong&gt;Filters&lt;/strong&gt;
   &lt;p&gt;Raised paper surface with a hairline rule border.&lt;/p&gt;
 &lt;/div&gt;</code></pre>
     </div>
@@ -445,28 +443,21 @@
 &lt;/div&gt;</code></pre>
     </div>
 
-    <!-- Badge and Pill -->
+    <!-- Status and chip -->
     <div class="sc-component-block">
-      <p class="sc-component-class"><code>.cds-badge</code> + <code>.cds-badge-success</code> / <code>.cds-badge-error</code> / <code>.cds-badge-warning</code> / <code>.cds-badge-info</code> / <code>.cds-badge-muted</code> &nbsp;·&nbsp; <code>.cds-pill</code> + <code>.active</code></p>
+      <p class="sc-component-class"><code>.cds-status</code> marks an exception; <code>.cds-chip</code> is a choice you toggle or a value you picked</p>
       <div class="sc-demo">
-        <span class="cds-badge cds-badge-success">Synced</span>
-        <span class="cds-badge cds-badge-error">Sync Failed</span>
-        <span class="cds-badge cds-badge-muted">No Notes</span>
-        <span class="cds-badge cds-badge-warning">Zero Volume</span>
-        <span class="cds-badge cds-badge-info">Pending Review</span>
+        <span class="cds-status cds-status-danger">Sync failed</span>
+        <span class="cds-status cds-status-warning">Pending review</span>
       </div>
       <div class="sc-demo">
-        <span class="cds-pill active">Active Leases</span>
-        <span class="cds-pill">Expired</span>
-        <span class="cds-pill">Held by Production</span>
+        <button class="cds-chip" aria-pressed="true">Active leases</button>
+        <button class="cds-chip" aria-pressed="false">Expired</button>
       </div>
-      <pre class="sc-snippet"><code>&lt;span class="cds-badge cds-badge-success"&gt;Synced&lt;/span&gt;
-&lt;span class="cds-badge cds-badge-error"&gt;Sync Failed&lt;/span&gt;
-&lt;span class="cds-badge cds-badge-warning"&gt;Zero Volume&lt;/span&gt;
-&lt;span class="cds-badge cds-badge-info"&gt;Pending Review&lt;/span&gt;
+      <pre class="sc-snippet"><code>&lt;span class="cds-status cds-status-danger"&gt;Sync failed&lt;/span&gt;
 
-&lt;span class="cds-pill active"&gt;Active Leases&lt;/span&gt;
-&lt;span class="cds-pill"&gt;Expired&lt;/span&gt;</code></pre>
+&lt;button class="cds-chip" aria-pressed="true"&gt;Active leases&lt;/button&gt;
+&lt;button class="cds-chip" aria-pressed="false"&gt;Expired&lt;/button&gt;</code></pre>
     </div>
 
     <!-- Empty state -->
@@ -507,13 +498,6 @@
 &lt;div class="cds-banner cds-banner-warning"&gt;...&lt;/div&gt;</code></pre>
     </div>
 
-    <!-- Eyebrow -->
-    <div class="sc-component-block">
-      <p class="sc-component-class"><code>.cds-eyebrow</code></p>
-      <span class="cds-eyebrow">Production Summary</span>
-      <pre class="sc-snippet"><code>&lt;span class="cds-eyebrow"&gt;Production Summary&lt;/span&gt;</code></pre>
-    </div>
-
     <!-- Tabs -->
     <div class="sc-component-block">
       <p class="sc-component-class"><code>.cds-tabs</code> · <code>.cds-tab</code> + <code>.active</code></p>
@@ -525,25 +509,6 @@
       <pre class="sc-snippet"><code>&lt;div class="cds-tabs"&gt;
   &lt;button class="cds-tab active"&gt;Overview&lt;/button&gt;
   &lt;button class="cds-tab"&gt;Wells&lt;/button&gt;
-&lt;/div&gt;</code></pre>
-    </div>
-
-    <!-- Stat -->
-    <div class="sc-component-block">
-      <p class="sc-component-class"><code>.cds-stat</code> · <code>.cds-stat-label</code> · <code>.cds-stat-value</code></p>
-      <div class="sc-stat-row">
-        <div class="cds-stat">
-          <span class="cds-stat-label">Gross Acres</span>
-          <span class="cds-stat-value">160.00</span>
-        </div>
-        <div class="cds-stat">
-          <span class="cds-stat-label">Net Mineral Acres</span>
-          <span class="cds-stat-value">120.50</span>
-        </div>
-      </div>
-      <pre class="sc-snippet"><code>&lt;div class="cds-stat"&gt;
-  &lt;span class="cds-stat-label"&gt;Gross Acres&lt;/span&gt;
-  &lt;span class="cds-stat-value"&gt;160.00&lt;/span&gt;
 &lt;/div&gt;</code></pre>
     </div>
 
@@ -636,11 +601,8 @@
             </div>
           </div>
 
-          <div class="cds-card-panel">
-            <div class="cds-card-panel-title">Notes</div>
-            <div class="cds-card-notes">Recorded in book 182, page 544. HBP by production, no shallow rights reserved.</div>
-            <span class="cds-card-notes-status saved">Saved</span>
-          </div>
+          <div class="cds-card-notes">Recorded in book 182, page 544. HBP by production, no shallow rights reserved.</div>
+          <span class="cds-card-notes-status saved">Saved</span>
 
           <div class="cds-card-note">No production rows.</div>
         </div>
@@ -711,11 +673,8 @@
               </div>
             </div>
 
-            <div class="cds-card-panel">
-              <div class="cds-card-panel-title">Notes</div>
-              <div class="cds-card-notes">Recorded in book 182, page 544. HBP by production, no shallow rights reserved.</div>
-              <span class="cds-card-notes-status saved">Saved</span>
-            </div>
+            <div class="cds-card-notes">Recorded in book 182, page 544. HBP by production, no shallow rights reserved.</div>
+            <span class="cds-card-notes-status saved">Saved</span>
 
             <div class="cds-card-note">No production rows.</div>
           </div>
@@ -752,7 +711,6 @@
       <div class="sc-demo">
         <div class="cds-card sc-card-demo">
           <div class="cds-card-header">
-            <span class="cds-eyebrow">Lease</span>
             <strong style="display:block;">Chonka 182-544</strong>
           </div>
           <div class="cds-card-body">
@@ -773,7 +731,7 @@
         </div>
 
         <div class="cds-panel sc-panel-demo">
-          <span class="cds-eyebrow">Filters</span>
+          <strong>Filters</strong>
           <div class="cds-field" style="margin-top: var(--s-3);">
             <label class="cds-label" for="dk-in">County</label>
             <input class="cds-input" id="dk-in" placeholder="Tab into me for the ring">
@@ -783,29 +741,16 @@
             <select class="cds-select" id="dk-sel"><option>Any</option><option>Held by production</option></select>
           </div>
           <div class="sc-demo" style="margin: 0;">
-            <span class="cds-pill active">Leases</span>
-            <span class="cds-pill">Wells</span>
+            <button class="cds-chip" aria-pressed="true">Leases</button>
+            <button class="cds-chip" aria-pressed="false">Wells</button>
           </div>
         </div>
 
         <div class="cds-panel sc-panel-demo">
-          <span class="cds-eyebrow">States</span>
+          <strong>States</strong>
           <div class="sc-demo" style="margin-top: var(--s-3);">
-            <span class="cds-badge cds-badge-success">Synced</span>
-            <span class="cds-badge cds-badge-error">Failed</span>
-            <span class="cds-badge cds-badge-warning">Pending</span>
-            <span class="cds-badge cds-badge-info">Note</span>
-            <span class="cds-badge cds-badge-muted">Empty</span>
-          </div>
-          <div class="sc-stat-row" style="margin-top: var(--s-4);">
-            <div class="cds-stat">
-              <span class="cds-stat-label">Tracts</span>
-              <span class="cds-stat-value">412</span>
-            </div>
-            <div class="cds-stat">
-              <span class="cds-stat-label">Net acres</span>
-              <span class="cds-stat-value">8,904</span>
-            </div>
+            <span class="cds-status cds-status-danger">Failed</span>
+            <span class="cds-status cds-status-warning">Pending</span>
           </div>
           <p style="margin-bottom: 0;"><button class="cds-btn cds-btn-danger">Delete</button>
              <label class="cds-switch"><input type="checkbox" checked><span class="cds-switch-slider"></span></label></p>
